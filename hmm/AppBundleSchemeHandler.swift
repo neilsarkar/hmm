@@ -17,24 +17,7 @@ final class AppBundleSchemeHandler: NSObject, WKURLSchemeHandler {
         // Map app://bundle/... → file in app bundle (e.g., index.html, scripts, textures)
         guard url.scheme == "app" else {return}
         guard url.host() == "bundle" else {return}
-        
-        func dumpBundle(_ path: String?) {
-          let fm = FileManager.default
-          let base = path.map { Bundle.main.bundleURL.appendingPathComponent($0) } ?? Bundle.main.bundleURL
-          print("BUNDLE LIST at", base.path)
-          if let items = try? fm.contentsOfDirectory(atPath: base.path) {
-            for i in items { print(" -", i) }
-          } else {
-            print(" (no access or not a directory)")
-          }
-        }
-
-        // Quick peeks:
-        dumpBundle(nil)          // root of bundle
-        dumpBundle("dist")       // is there a 'dist' directory at bundle root?
-        dumpBundle("Web")        // did Xcode nest inside 'Web'?
-        dumpBundle("Web/dist")   // …is dist actually under Web?
-        
+                
         let relative = url.path;
         let parts = relative.split(separator: "/")
         let filename = parts.last.map(String.init) ?? "index.html"
@@ -84,4 +67,15 @@ final class AppBundleSchemeHandler: NSObject, WKURLSchemeHandler {
         default:     return "application/octet-stream"
         }
     }
+}
+
+func dumpBundle(_ path: String?) {
+  let fm = FileManager.default
+  let base = path.map { Bundle.main.bundleURL.appendingPathComponent($0) } ?? Bundle.main.bundleURL
+  print("BUNDLE LIST at", base.path)
+  if let items = try? fm.contentsOfDirectory(atPath: base.path) {
+    for i in items { print(" -", i) }
+  } else {
+    print(" (no access or not a directory)")
+  }
 }
