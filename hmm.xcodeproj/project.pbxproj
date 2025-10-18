@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		3F1265F12EA35B3E00D3B688 /* dist in Resources */ = {isa = PBXBuildFile; fileRef = 3F1265F02EA35B3E00D3B688 /* dist */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		3FB3BC842EA1E6A40037FA38 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -24,6 +28,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		3F1265F02EA35B3E00D3B688 /* dist */ = {isa = PBXFileReference; lastKnownFileType = folder; path = dist; sourceTree = "<group>"; };
 		3FB3BC762EA1E6A40037FA38 /* hmm.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = hmm.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3FB3BC832EA1E6A40037FA38 /* hmmTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = hmmTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3FB3BC8D2EA1E6A40037FA38 /* hmmUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = hmmUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -75,6 +80,7 @@
 		3FB3BC6D2EA1E6A30037FA38 = {
 			isa = PBXGroup;
 			children = (
+				3F1265F02EA35B3E00D3B688 /* dist */,
 				3FB3BC782EA1E6A40037FA38 /* hmm */,
 				3FB3BC862EA1E6A40037FA38 /* hmmTests */,
 				3FB3BC902EA1E6A40037FA38 /* hmmUITests */,
@@ -212,6 +218,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3F1265F12EA35B3E00D3B688 /* dist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
